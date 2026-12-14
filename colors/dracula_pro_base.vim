@@ -45,6 +45,7 @@ let s:linenr       = g:dracula_pro#palette.slate_grey
 let s:cursorlinenr = g:dracula_pro#palette.grey
 
 let s:function     = g:dracula_pro#palette.function
+let s:operator     = g:dracula_pro#palette.operator
 
 
 let s:none      = ['NONE', 'NONE']
@@ -381,5 +382,97 @@ hi! link FloatBorder DraculaFloatBorder
 hi! link FloatTitle   DraculaFloatTitle
 hi! link FloatFooter DraculaFloatFooter
 "}}}
+
+
+" LSP Semantic Tokens & Java (IntelliJ): {{{
+" Mirrors IntelliJ's "Dracula Pro (Van Helsing)" editor scheme
+" (~/.config/JetBrains/<IDE>/colors/_@user_Dracula Pro _Van Helsing_.icls).
+" The IntelliJ key each color comes from is noted on the right.
+if has('nvim')
+  call s:h('DraculaCommentItalic', s:comment, s:none, [s:attrs.italic])
+  call s:h('DraculaOperator', s:operator)
+  call s:h('DraculaStrikethrough', s:none, s:none, ['strikethrough'])
+
+  " Semantic tokens, every language: IntelliJ's language-neutral DEFAULT_* keys {{{
+  hi! link @lsp.type.class              DraculaCyan        " DEFAULT_CLASS_NAME
+  hi! link @lsp.type.interface          DraculaCyan        " INTERFACE_NAME
+  hi! link @lsp.type.enum               DraculaCyan        " ENUM_NAME (base: CLASS_NAME)
+  hi! link @lsp.type.struct             DraculaCyan        " DEFAULT_CLASS_NAME
+  hi! link @lsp.type.record             DraculaCyan        " DEFAULT_CLASS_NAME
+  hi! link @lsp.type.type               DraculaCyan        " DEFAULT_CLASS_REFERENCE
+  hi! link @lsp.type.typeParameter      DraculaCyan        " TYPE_PARAMETER_NAME
+  hi! link @lsp.typemod.class.abstract  DraculaLightGreen  " ABSTRACT_CLASS_NAME
+
+  hi! link @lsp.type.function           DraculaFunction    " DEFAULT_FUNCTION_DECLARATION / _CALL
+  hi! link @lsp.type.method             DraculaFunction    " DEFAULT_FUNCTION_DECLARATION / _CALL
+  hi! link @lsp.typemod.method.static   DraculaPurple      " DEFAULT_STATIC_METHOD
+  hi! link @lsp.typemod.method.constructor DraculaCyan     " CONSTRUCTOR_DECLARATION / _CALL
+
+  hi! link @lsp.type.property           DraculaFg          " DEFAULT_INSTANCE_FIELD
+  hi! link @lsp.typemod.property.static DraculaPurple      " DEFAULT_STATIC_FIELD
+  hi! link @lsp.type.recordComponent    DraculaFg          " DEFAULT_INSTANCE_FIELD
+  hi! link @lsp.type.enumMember         DraculaPurpleBold  " STATIC_FINAL_FIELD
+  hi! link LspStaticFinalField          DraculaPurpleBold  " STATIC_FINAL_FIELD (static + final, set from nvim config)
+
+  hi! link @lsp.type.parameter          DraculaOrange      " DEFAULT_PARAMETER
+  hi! link @lsp.type.variable           DraculaFg          " DEFAULT_LOCAL_VARIABLE
+  hi! link @lsp.type.namespace          DraculaFg          " package names: plain identifiers
+
+  hi! link @lsp.type.decorator          DraculaLightGreen  " DEFAULT_METADATA (jdtls: annotations)
+  hi! link @lsp.type.annotationMember   DraculaCyan        " ANNOTATION_ATTRIBUTE_NAME
+
+  hi! link @lsp.mod.deprecated          DraculaStrikethrough " DEPRECATED_ATTRIBUTES
+  " }}}
+
+  " Java only: tokens other languages' treesitter already colors well {{{
+  hi! link @lsp.type.keyword.java       DraculaPink        " JAVA_KEYWORD
+  hi! link @lsp.type.modifier.java      DraculaPink        " JAVA_KEYWORD
+  hi! link @lsp.type.string.java        DraculaYellow      " DEFAULT_STRING
+  hi! link @lsp.type.number.java        DraculaPurple      " DEFAULT_NUMBER
+  hi! link @lsp.type.operator.java      DraculaOperator    " DEFAULT_OPERATION_SIGN
+  hi! link @lsp.type.comment.java       DraculaComment     " DEFAULT_LINE_COMMENT
+  hi! link @lsp.mod.documentation.java  DraculaCommentItalic " DEFAULT_DOC_COMMENT
+
+  " Treesitter, shown before jdtls has analysed the file
+  hi! link @keyword.java                DraculaPink        " JAVA_KEYWORD
+  hi! link @keyword.modifier.java       DraculaPink
+  hi! link @keyword.return.java         DraculaPink
+  hi! link @keyword.conditional.java    DraculaPink
+  hi! link @keyword.repeat.java         DraculaPink
+  hi! link @keyword.exception.java      DraculaPink
+  hi! link @keyword.import.java         DraculaPink
+  hi! link @keyword.operator.java       DraculaPink        " new, instanceof
+  hi! link @keyword.type.java           DraculaPink        " class, interface, enum, record
+  hi! link @type.builtin.java           DraculaPink        " int, void...: keywords in IntelliJ
+  hi! link @boolean.java                DraculaPink        " true / false
+  hi! link @constant.builtin.java       DraculaPink        " null
+  hi! link @variable.builtin.java       DraculaPink        " this, super
+
+  hi! link @string.java                 DraculaYellow      " DEFAULT_STRING
+  hi! link @character.java              DraculaYellow
+  hi! link @string.escape.java          DraculaOrange      " DEFAULT_VALID_STRING_ESCAPE
+  hi! link @number.java                 DraculaPurple      " DEFAULT_NUMBER
+  hi! link @number.float.java           DraculaPurple
+
+  hi! link @comment.java                DraculaComment     " DEFAULT_LINE_COMMENT
+  hi! link @comment.documentation.java  DraculaCommentItalic " DEFAULT_DOC_COMMENT
+
+  hi! link @operator.java               DraculaOperator    " DEFAULT_OPERATION_SIGN
+  hi! link @punctuation.bracket.java    DraculaFg          " DEFAULT_BRACES / _PARENTHS
+  hi! link @punctuation.delimiter.java  DraculaFg
+
+  hi! link @type.java                   DraculaCyan        " DEFAULT_CLASS_NAME
+  hi! link @constructor.java            DraculaCyan        " CONSTRUCTOR_CALL
+  hi! link @attribute.java              DraculaLightGreen  " DEFAULT_METADATA
+  hi! link @function.method.java        DraculaFunction
+  hi! link @function.method.call.java   DraculaFunction
+  hi! link @variable.parameter.java     DraculaOrange      " DEFAULT_PARAMETER
+  hi! link @variable.member.java        DraculaFg          " DEFAULT_INSTANCE_FIELD
+  hi! link @variable.java               DraculaFg          " DEFAULT_LOCAL_VARIABLE
+  hi! link @constant.java               DraculaPurpleBold  " ALL_CAPS, usually static final
+  hi! link @module.java                 DraculaFg          " package names
+  " }}}
+endif
+" }}}
 
 " vim: fdm=marker ts=2 sts=2 sw=2 fdl=0 et:

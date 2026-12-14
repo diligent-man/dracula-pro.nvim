@@ -29,6 +29,7 @@ let g:dracula_pro#palette.comment     = ["#7970A9", 103]
 let g:dracula_pro#palette.selection   = ["#414D58", 240]
 let g:dracula_pro#palette.subtle      = ["#2C2D2F",  235]
 let g:dracula_pro#palette.function    = ["#8AFF80",  82]
+let g:dracula_pro#palette.operator    = ["#F998CC", 218]  " IntelliJ DEFAULT_OPERATION_SIGN
 
 
 "
