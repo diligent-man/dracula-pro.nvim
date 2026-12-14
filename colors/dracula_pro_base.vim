@@ -472,6 +472,108 @@ if has('nvim')
   hi! link @constant.java               DraculaPurpleBold  " ALL_CAPS, usually static final
   hi! link @module.java                 DraculaFg          " package names
   " }}}
+
+  " Dockerfile (IntelliJ), treesitter only: docker-language-server sends no semantic tokens for it {{{
+  hi! link @keyword.dockerfile             DraculaPink        " DEFAULT_KEYWORD: FROM, RUN, COPY...
+  hi! link @comment.dockerfile             DraculaComment     " DEFAULT_LINE_COMMENT
+  hi! link @string.dockerfile              DraculaYellow      " DEFAULT_STRING, incl. ["exec", "form"]
+  hi! link @number.dockerfile              DraculaPurple      " DEFAULT_NUMBER: EXPOSE ports
+  hi! link @operator.dockerfile            DraculaFg          " only ":" / "@" in image:tag@digest: plain text
+  hi! link @punctuation.special.dockerfile DraculaFg
+  hi! link @label.dockerfile               DraculaPink        " heredoc markers (<<EOF ... EOF)
+  " $VAR / ${VAR}, plus the names ARG/ENV declare: DOCKER_VARIABLE
+  hi! link @variable.dockerfile            DraculaOrangeItalic
+  hi! link @constant.dockerfile            DraculaOrangeItalic
+  hi! link @property.dockerfile            DraculaOrangeItalic
+  " }}}
+
+  " Shell (RUN lines in a Dockerfile are parsed as bash; also .sh files, as in IntelliJ) {{{
+  hi! link @function.call.bash             DraculaCyanItalic  " BASH.EXTERNAL_COMMAND: apt-get, pip...
+  hi! link @function.builtin.bash          DraculaCyanItalic  " BASH.INTERNAL_COMMAND: cd, echo, export...
+  hi! link @variable.parameter.bash        DraculaFg          " command arguments: plain text
+  hi! link @operator.bash                  DraculaOperator    " DEFAULT_OPERATION_SIGN: &&, |, >...
+  " }}}
+
+  " YAML (IntelliJ): every YAML file, incl. docker compose, k8s, Helm values {{{
+  " Key names and fallbacks read from IntelliJ's YAML plugin (org.jetbrains.yaml.YAMLHighlighter).
+  " @string.quoted / @string.block come from the nvim config's queries/yaml/highlights.scm.
+  hi! link @property.yaml                  DraculaCyan        " YAML_SCALAR_KEY
+  hi! link @string.yaml                    DraculaPurple      " YAML_TEXT: plain values
+  hi! link @number.yaml                    DraculaPurple      " YAML_TEXT: IntelliJ has no number type
+  hi! link @boolean.yaml                   DraculaPurple      " YAML_TEXT
+  hi! link @constant.builtin.yaml          DraculaPurple      " YAML_TEXT: null, ~
+  hi! link @string.quoted.yaml             DraculaYellow      " YAML_SCALAR_(D)STRING -> DEFAULT_STRING
+  hi! link @string.block.yaml              DraculaLightGreen  " YAML_SCALAR_LIST ("|") / YAML_SCALAR_VALUE (">")
+  hi! link @label.yaml                     DraculaOrange      " YAML_ANCHOR: &anchor, *alias
+  hi! link @type.yaml                      DraculaOrange      " YAML_ANCHOR: !!tags
+  hi! link @comment.yaml                   DraculaCommentItalic " YAML_COMMENT -> DEFAULT_DOC_COMMENT
+  hi! link @punctuation.delimiter.yaml     DraculaOperator    " YAML_SIGN: ":" "-" "," "?"
+  hi! link @punctuation.bracket.yaml       DraculaOperator    " YAML_SIGN: [ ] { }
+  hi! link @punctuation.special.yaml       DraculaOperator    " YAML_SIGN: --- ...
+  " }}}
+
+  " Python (PyCharm), treesitter: the PY.* keys of the same scheme {{{
+  " @punctuation.bracket.round/square/curly, @variable.predefined and @function.predefined
+  " come from the nvim config's queries/python/highlights.scm.
+  call s:h('DraculaPyParenths', ['#FFF906', 226])       " PY.PARENTHS
+  call s:h('DraculaPyBrackets', ['#36FFAC', 85])        " PY.BRACKETS
+  call s:h('DraculaPyBraces', ['#737FFF', 105])         " PY.BRACES
+  call s:h('DraculaPyFuncDef', s:orange, s:none, [s:attrs.bold]) " PY.FUNC_DEFINITION
+
+  hi! link @keyword.python                    DraculaPink        " PY.KEYWORD
+  hi! link @keyword.import.python             DraculaPink
+  hi! link @keyword.function.python           DraculaPink
+  hi! link @keyword.type.python               DraculaPink        " class
+  hi! link @keyword.return.python             DraculaPink
+  hi! link @keyword.conditional.python        DraculaPink
+  hi! link @keyword.repeat.python             DraculaPink
+  hi! link @keyword.exception.python          DraculaPink
+  hi! link @keyword.operator.python           DraculaPink        " and, or, not, in, is
+  hi! link @keyword.coroutine.python          DraculaPink        " async, await
+  hi! link @boolean.python                    DraculaPink        " True / False are keywords in PyCharm
+  hi! link @constant.builtin.python           DraculaPink        " None (dunders: @variable.predefined)
+
+  hi! link @string.python                     DraculaYellow      " PY.STRING.U / PY.STRING.B
+  hi! link @string.regexp.python              DraculaYellow
+  hi! link @string.escape.python              DraculaOrange      " PY.VALID_STRING_ESCAPE
+  hi! link @string.documentation.python       DraculaCommentItalic " PY.DOC_COMMENT -> DEFAULT_DOC_COMMENT
+  hi! link @comment.python                    DraculaComment     " DEFAULT_LINE_COMMENT
+  hi! link @number.python                     DraculaPurple      " PY.NUMBER
+  hi! link @number.float.python               DraculaPurple
+
+  hi! link @punctuation.special.python        DraculaOrange      " PY.FSTRING_FRAGMENT_BRACES / _COLON
+  hi! link @function.macro.python             DraculaOrange      " PY.FSTRING_FRAGMENT_TYPE_CONVERSION: !r
+  hi! link @operator.python                   DraculaOperator    " PY.OPERATION_SIGN
+  hi! link @punctuation.delimiter.python      DraculaFg          " PY.COMMA / PY.DOT: plain
+  hi! link @punctuation.bracket.python        DraculaFg
+  hi! link @punctuation.bracket.round.python  DraculaPyParenths
+  hi! link @punctuation.bracket.square.python DraculaPyBrackets
+  hi! link @punctuation.bracket.curly.python  DraculaPyBraces
+
+  hi! link @type.python                       DraculaCyan        " PY.CLASS_DEFINITION / PY.ANNOTATION
+  hi! link @type.definition.python            DraculaCyan        " PY.CLASS_DEFINITION
+  hi! link @type.builtin.python               DraculaPurple      " PY.BUILTIN_NAME: int, str...
+  hi! link @function.builtin.python           DraculaPurple      " PY.BUILTIN_NAME: print, len...
+  hi! link @module.builtin.python             DraculaPurple      " PY.BUILTIN_NAME
+
+  hi! link @function.python                   DraculaPyFuncDef   " PY.FUNC_DEFINITION
+  hi! link @function.method.python            DraculaPyFuncDef   " PY.FUNC_DEFINITION
+  hi! link @function.predefined.python        DraculaCyan        " PY.PREDEFINED_DEFINITION: def __init__
+  hi! link @variable.predefined.python        DraculaCyan        " PY.PREDEFINED_USAGE: __name__
+  hi! link @function.call.python              DraculaFunction    " PY.FUNCTION_CALL
+  hi! link @function.method.call.python       DraculaFunction    " PY.METHOD_CALL
+  hi! link @constructor.python                DraculaFunction    " PY.FUNCTION_CALL: Point(...)
+
+  hi! link @attribute.python                  DraculaLightGreen  " PY.DECORATOR
+  hi! link @attribute.builtin.python          DraculaLightGreen  " PY.DECORATOR: @staticmethod
+
+  hi! link @variable.builtin.python           DraculaPurple      " PY.SELF_PARAMETER: self, cls
+  hi! link @variable.parameter.python         DraculaOrange      " PY.PARAMETER / PY.KEYWORD_ARGUMENT
+  hi! link @variable.python                   DraculaFg          " DEFAULT_LOCAL_VARIABLE
+  hi! link @variable.member.python            DraculaFg          " attributes: plain
+  hi! link @module.python                     DraculaFg          " module names: plain
+  hi! link @constant.python                   DraculaFg          " ALL_CAPS: PyCharm has no constant color
+  " }}}
 endif
 " }}}
 
